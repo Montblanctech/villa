@@ -111,6 +111,7 @@ def test_history_off_spatial_off_and_atomic_seal(tmp_path):
         assert not db.provisioning()["history_enabled"]
     with sqlite3.connect(path) as sql:
         names = {row[0] for row in sql.execute("SELECT name FROM sqlite_schema WHERE type='table'")}
+    sql.close()
     assert not names.intersection({"journal", "object_revisions", "relationship_revisions", "object_bounds"})
     with pytest.raises(RuntimeError, match="sealed"):
         enable_history(path)

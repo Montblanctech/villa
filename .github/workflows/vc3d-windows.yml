@@ -40,7 +40,7 @@ concurrency:
 jobs:
   build-windows:
     name: ${{ github.event_name == 'pull_request' && 'Compile' || 'Build + package' }} (MSYS2 UCRT64)
-    runs-on: blacksmith-4vcpu-windows-2025
+    runs-on: windows-2025
     timeout-minutes: 150
     env:
       SCCACHE_GHA_ENABLED: 'true'

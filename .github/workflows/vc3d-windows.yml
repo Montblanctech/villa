@@ -13,7 +13,7 @@ on:
       - 'volume-cartographer/**'
       - '.github/workflows/vc3d-windows.yml'
   push:
-    branches: [main]
+    branches: [main, test/grow-seed-exit-build]
   release:
     types: [published]
   workflow_dispatch:
@@ -35,7 +35,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   # A newer PR/main commit supersedes the older build, but release and manual
   # packaging runs must finish once started.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
+  cancel-in-progress: false
 
 jobs:
   build-windows:

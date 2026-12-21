@@ -1615,7 +1615,19 @@ static int run_main(int argc, char *argv[])
         else if (mode == "expansion" && src) sources.push_back(src->id);
         publish(*surf, seg_name, surf->meta, sources);
         delete surf;
+#if defined(_WIN32)
+        // As at the end of main(): leave before the volume readers go. Once
+        // they are gone, the vc_reader process cache is destroyed while the
+        // DLLs unload, after ExitProcess has killed its maintenance threads,
+        // and ~condition_variable then waits for them forever: the process
+        // stayed alive after "surface_uuid:". Close the store first.
+        store.reset();
+        std::cout.flush();
+        std::cerr.flush();
+        std::_Exit(EXIT_SUCCESS);
+#else
         return EXIT_SUCCESS;
+#endif
     }
 
     std::cout << "saving " << seg_dir.string() << std::endl;

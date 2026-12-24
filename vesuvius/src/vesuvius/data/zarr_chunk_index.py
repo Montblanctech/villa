@@ -49,9 +49,23 @@ def _input_auth(anon: bool):
     return None if anon else "aws"
 
 
+def _split_url(url: str) -> Tuple[str, str]:
+    """(parent, name) of a URL or a local path.
+
+    A local path may be a bare file name or use the platform separator
+    (``C:\\cache\\occ.npz``); neither has a "/" to split on.
+    """
+    url = url.rstrip("/")
+    if "://" in url:
+        parent, name = url.rsplit("/", 1)
+        return parent, name
+    parent, name = os.path.split(url)
+    return parent or ".", name
+
+
 def _read_url(url: str, *, anon: bool = False) -> Optional[bytes]:
     """The object at a local path or URL; None when it does not exist."""
-    parent, name = url.rstrip("/").rsplit("/", 1)
+    parent, name = _split_url(url)
     return ObjectStore(parent, auth=_input_auth(anon)).read(name)
 
 
@@ -117,7 +131,7 @@ def _read_cache_blob(url: str) -> Optional[bytes]:
 def _write_cache_blob(url: str, blob: bytes) -> bool:
     """Write bytes to a cache URL. Returns True on success."""
     try:
-        parent, name = url.rstrip("/").rsplit("/", 1)
+        parent, name = _split_url(url)
         ObjectStore(parent).write(name, blob)
         return True
     except Exception as e:

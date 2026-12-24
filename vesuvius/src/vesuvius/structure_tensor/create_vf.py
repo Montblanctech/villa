@@ -82,7 +82,7 @@ class VectorFieldComputer:
         bounds_list = list(gen_bounds())
 
         # outer progress bar over all chunks
-        for bounds in tqdm(bounds_list, desc="Vector‐field chunks", unit="chunk"):
+        for bounds in tqdm(bounds_list, desc="Vector-field chunks", unit="chunk"):
             z0,z1,y0,y1,x0,x1 = bounds
             Dz, Dy, Dx = z1-z0, y1-y0, x1-x0
 
@@ -159,6 +159,6 @@ class VectorFieldComputer:
         if writer is not None:
             writer.close()
         if not ome_only:
-            print(f"✔ chunked U, V, N written to {output_zarr}")
+            print(f"Done: chunked U, V, N written to {output_zarr}")
         if writer is not None:
-            print(f"✔ OME-ish uint8 written under '{group_name}/{{z,y,x}}/{output_ome_scale}' in {output_zarr}")
+            print(f"Done: OME-ish uint8 written under '{group_name}/{{z,y,x}}/{output_ome_scale}' in {output_zarr}")

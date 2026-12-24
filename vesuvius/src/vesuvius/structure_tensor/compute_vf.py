@@ -9,7 +9,7 @@ except ImportError:  # Fallback when run as a loose script
 
 def parse_args():
     p = argparse.ArgumentParser(
-        description="Compute (u,v) vector fields from eigen‐analysis using VectorFieldComputer"
+        description="Compute (u,v) vector fields from eigen-analysis using VectorFieldComputer"
     )
     p.add_argument(
         '--input-zarr', required=True,
@@ -21,7 +21,7 @@ def parse_args():
     )
     p.add_argument(
         '--xi', type=float, default=5.0,
-        help="Regularization strength ξ"
+        help="Regularization strength xi"
     )
     p.add_argument(
         '--device', default='cuda',
@@ -33,7 +33,7 @@ def parse_args():
     )
     p.add_argument(
         '--chunk-size', default="256,256,256",
-        help="Patch size cz,cy,cx (comma‐separated)"
+        help="Patch size cz,cy,cx (comma-separated)"
     )
     p.add_argument(
         '--cname', default='zstd',

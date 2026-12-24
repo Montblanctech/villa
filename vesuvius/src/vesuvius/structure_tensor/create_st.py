@@ -198,7 +198,7 @@ class StructureTensorInferer(Inferer, nn.Module):
         """
         Skip model loading entirely, just build dataset, stores, then process.
         """
-        if self.verbose: print("Preparing dataset & output stores for structure‐tensor...")
+        if self.verbose: print("Preparing dataset & output stores for structure-tensor...")
         # load_model is a no‐op now
         self.model = self._load_model()
         # dataset + dataloader
@@ -686,8 +686,8 @@ def _finalize_structure_tensor_torch(
     if verbose and ome_out:
         print(f"[OME] wrote first_component/ second_component/ normal/ and confidence/ at scale='{ome_scale}', downsample={ds_factor}")
     if verbose and keep_eigen:
-        print(f"[Eigen] eigenvectors → {zarr_path}/eigenvectors")
-        print(f"[Eigen] eigenvalues  → {zarr_path}/eigenvalues")
+        print(f"[Eigen] eigenvectors -> {zarr_path}/eigenvectors")
+        print(f"[Eigen] eigenvalues  -> {zarr_path}/eigenvalues")
 
 
 def main():
@@ -710,9 +710,9 @@ def main():
     parser.add_argument('--structure-tensor-only', action='store_true',
                         help='Compute only the structure tensor, skip eigenanalysis')
     parser.add_argument('--sigma', type=float, default=2.0,
-                        help='Gaussian σ for structure-tensor smoothing')
+                        help='Gaussian sigma for structure-tensor smoothing')
     parser.add_argument('--smooth-components', action='store_true',
-                        help='After computing Jxx…Jzz, apply a second Gaussian smoothing to each channel')
+                        help='After computing Jxx...Jzz, apply a second Gaussian smoothing to each channel')
     parser.add_argument('--volume', type=int, default=None,
                         help='Volume ID for fiber-volume masking')
     
@@ -722,7 +722,7 @@ def main():
     parser.add_argument('--overlap', type=float, default=0.0, 
                         help='Overlap between patches (0-1), default 0.0 for structure tensor')
     parser.add_argument('--step_size', type=float, default=None,
-                        help='Step‐size factor for sliding window (0 < step_size ≤ 1). If unset, will be inferred as 1.0 − overlap.')
+                        help='Step-size factor for sliding window (0 < step_size <= 1). If unset, will be inferred as 1.0 - overlap.')
     parser.add_argument('--batch_size', type=int, default=1,
                         help='Batch size for inference')
     parser.add_argument('--num_parts', type=int, default=1, 
